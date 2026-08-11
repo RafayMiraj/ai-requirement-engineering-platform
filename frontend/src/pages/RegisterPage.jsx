@@ -22,7 +22,7 @@
 
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { authApi } from "../api/auth"; // Direct API call â€” no context needed for register
+import { authApi } from "../api/client"; // Direct API call â€” no context needed for register
 import { Brain, Loader } from "lucide-react";
 
 export default function RegisterPage() {

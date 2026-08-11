@@ -46,7 +46,7 @@ from app.core.database import AsyncSessionLocal
 from app.models.planning import PlanningArtifact, PlanningType
 from app.models.requirement import Requirement
 from app.services.llm_client import get_llm, ainvoke_with_retry
-from app.services.generation_tracker import (
+from app.core.generation_tracker import (
     mark_batch_started, mark_batch_finished, record_item_result,
 )
 
