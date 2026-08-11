@@ -13,7 +13,8 @@ import axios from "axios";
 
 // PRODUCTION: set VITE_API_URL=https://your-api.railway.app in Vercel dashboard.
 // DEVELOPMENT: leave unset — Vite proxy (vite.config.js) forwards /api/... to localhost:8000.
-const BASE_URL = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "";
+const RAW_BASE_URL = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = RAW_BASE_URL.replace(/\/+$/, ""); // strip trailing slash to avoid //api/v1
 
 // ── Axios instance ────────────────────────────────────────────────────────────
 const client = axios.create({
