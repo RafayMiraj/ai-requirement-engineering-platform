@@ -7,8 +7,21 @@ from sqlalchemy.orm import DeclarativeBase
 from app.core.config import settings
 
 
+def _to_asyncpg_url(url: str) -> str:
+    """
+    Force the asyncpg driver regardless of what scheme the platform hands us.
+    """
+    if url.startswith("postgresql+asyncpg://"):
+        return url
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+asyncpg://", 1)
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+asyncpg://", 1)
+    return url
+
+
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    _to_asyncpg_url(settings.DATABASE_URL),
     echo=settings.DEBUG,
     pool_size=10,
     max_overflow=20,
